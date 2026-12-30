@@ -14,6 +14,8 @@ import {
   MapPin,
   Receipt,
   Plus,
+  Trash2,
+  X,
 } from 'lucide-react';
 import {
   ResponsiveContainer,
@@ -29,7 +31,7 @@ import { getErrorMessage } from '../api/client.js';
 import { useToast } from '../context/ToastContext.jsx';
 import { formatCurrency, formatDate, formatMonth, getCurrentMonthStr, getTodayStr } from '../utils/format.js';
 import { getStudentTheme } from '../utils/palette.js';
-import { Avatar, Badge, Button, EmptyState, LoadingSpinner, Modal } from '../components/ui/index.jsx';
+import { Avatar, Badge, Button, ConfirmDialog, EmptyState, LoadingSpinner, Modal } from '../components/ui/index.jsx';
 import StudentFormModal from '../components/students/StudentFormModal.jsx';
 import ReceiptModal from '../components/fees/ReceiptModal.jsx';
 
@@ -54,6 +56,9 @@ export default function StudentProfilePage() {
   const [editOpen, setEditOpen] = useState(false);
   const [receiptId, setReceiptId] = useState(null);
   const [payOpen, setPayOpen] = useState(false);
+  const [previewUrl, setPreviewUrl] = useState(null);
+  const [deleteOpen, setDeleteOpen] = useState(false);
+  const [deleting, setDeleting] = useState(false);
   const [payForm, setPayForm] = useState({
     month: getCurrentMonthStr(),
     amount: '',
@@ -101,6 +106,20 @@ export default function StudentProfilePage() {
     }
   };
 
+  const handleDeleteStudent = async () => {
+    setDeleting(true);
+    try {
+      await studentsApi.remove(id);
+      toast.success('Student deleted');
+      navigate('/students', { replace: true });
+    } catch (err) {
+      toast.error(getErrorMessage(err));
+      setDeleteOpen(false);
+    } finally {
+      setDeleting(false);
+    }
+  };
+
   if (loading && !overview) return <LoadingSpinner label="Loading student profile..." />;
   if (!overview?.student) {
     return (
@@ -124,9 +143,12 @@ export default function StudentProfilePage() {
         <Button variant="ghost" size="sm" onClick={() => navigate('/students')}>
           <ArrowLeft className="w-4 h-4" /> Back to Students
         </Button>
-        <div className="flex gap-2">
+        <div className="flex flex-wrap gap-2">
           <Button variant="secondary" size="sm" onClick={() => window.print()} className="rounded-2xl">
             <Printer className="w-4 h-4" /> Print
+          </Button>
+          <Button variant="secondary" size="sm" onClick={() => setDeleteOpen(true)} className="rounded-2xl text-rose-600 border-rose-200 hover:bg-rose-50">
+            <Trash2 className="w-4 h-4" /> Delete
           </Button>
           <Button size="sm" onClick={() => setEditOpen(true)} className="bg-blue-600 hover:bg-blue-700 rounded-2xl">
             <Edit2 className="w-4 h-4" /> Edit
@@ -291,13 +313,18 @@ export default function StudentProfilePage() {
                     {r.papers?.length > 0 && (
                       <div className="flex gap-2 overflow-x-auto pb-1">
                         {r.papers.map((p) => (
-                          <a key={p._id} href={p.url} target="_blank" rel="noreferrer" className="shrink-0">
+                          <button
+                            key={p._id}
+                            type="button"
+                            onClick={() => setPreviewUrl(p.url)}
+                            className="shrink-0 focus:outline-none"
+                          >
                             <img
                               src={p.url}
                               alt={p.originalName}
                               className="w-14 h-20 rounded-xl object-cover border border-slate-200 dark:border-slate-700 hover:opacity-85 transition"
                             />
-                          </a>
+                          </button>
                         ))}
                       </div>
                     )}
@@ -397,6 +424,33 @@ export default function StudentProfilePage() {
       </Modal>
 
       <ReceiptModal paymentId={receiptId} onClose={() => setReceiptId(null)} />
+
+      {previewUrl && (
+        <div
+          className="fixed inset-0 z-[60] bg-black/85 flex items-center justify-center p-4"
+          onClick={() => setPreviewUrl(null)}
+        >
+          <button onClick={() => setPreviewUrl(null)} className="absolute top-4 right-4 p-2 rounded-full bg-white/15 text-white hover:bg-white/25">
+            <X className="w-6 h-6" />
+          </button>
+          <img
+            src={previewUrl}
+            alt="Test Paper Preview"
+            onClick={(e) => e.stopPropagation()}
+            className="max-h-[90vh] max-w-[92vw] rounded-2xl shadow-2xl object-contain"
+          />
+        </div>
+      )}
+
+      <ConfirmDialog
+        open={deleteOpen}
+        onClose={() => setDeleteOpen(false)}
+        onConfirm={handleDeleteStudent}
+        loading={deleting}
+        title="Delete Student"
+        confirmLabel="Delete Student"
+        message={`Are you sure you want to delete ${student.fullName} (${student.admissionNumber})? Students with recorded fee payments cannot be deleted — mark them Inactive instead.`}
+      />
     </div>
   );
 }

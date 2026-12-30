@@ -45,47 +45,46 @@ export default function LoginPage() {
   return (
     <div className="min-h-screen flex flex-col lg:flex-row bg-slate-50 dark:bg-slate-950">
       {/* Left Hero Panel */}
-      <div className="hidden lg:flex lg:w-1/2 relative overflow-hidden bg-gradient-to-br from-brand-900 via-brand-800 to-indigo-950 text-white p-12 flex-col justify-between">
-        <div className="absolute -top-24 -right-24 w-96 h-96 rounded-full bg-indigo-500/20 blur-3xl" />
-        <div className="absolute -bottom-24 -left-24 w-96 h-96 rounded-full bg-brand-400/20 blur-3xl" />
+      <div className="hidden lg:flex lg:w-1/2 relative overflow-hidden bg-gradient-to-br from-blue-600 via-violet-600 to-purple-700 text-white p-12 flex-col justify-between">
+        <div className="absolute -top-24 -right-24 w-96 h-96 rounded-full bg-sky-400/25 blur-3xl" />
+        <div className="absolute -bottom-24 -left-24 w-96 h-96 rounded-full bg-orange-400/20 blur-3xl" />
 
         <div className="relative z-10 flex items-center gap-3">
-          <div className="w-11 h-11 rounded-2xl bg-white/15 backdrop-blur flex items-center justify-center ring-1 ring-white/20">
+          <div className="w-11 h-11 rounded-2xl bg-white/15 backdrop-blur flex items-center justify-center ring-1 ring-white/25">
             <GraduationCap className="w-6 h-6 text-white" />
           </div>
           <div>
-            <h1 className="font-display text-xl font-bold tracking-tight">Rishi Classes</h1>
-            <p className="text-xs text-indigo-200">Tuition Management System</p>
+            <h1 className="font-display text-xl font-extrabold tracking-tight">Rishi Classes</h1>
+            <p className="text-xs text-blue-100">Tuition Management App</p>
           </div>
         </div>
 
-        <div className="relative z-10 max-w-md space-y-5">
-          <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/10 ring-1 ring-white/20 text-xs font-medium text-indigo-100">
+        <div className="relative z-10 max-w-md space-y-5 my-auto py-8">
+          <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/15 ring-1 ring-white/25 text-xs font-semibold text-white">
             <ShieldCheck className="w-3.5 h-3.5" />
             Private Administrator Access
           </span>
-          <h2 className="font-display text-4xl font-bold leading-tight">
-            Manage students, attendance, tests & fees in one place.
+          <h2 className="font-display text-4xl font-extrabold leading-tight">
+            Simple, colorful tuition management.
           </h2>
-          <p className="text-indigo-200 text-sm leading-relaxed">
-            Built exclusively for Rishi Classes administrators with immutable fee ledgers,
-            attendance audit trails, weekly performance analytics, and secure private student records.
+          <p className="text-blue-100 text-sm leading-relaxed">
+            Manage students, daily attendance, individual Saturday weekly tests with paper photos, fees, and monthly PDF reports — all in one clean workspace.
           </p>
           <div className="grid grid-cols-3 gap-3 pt-4">
             {[
-              { label: 'Audit-Safe', desc: 'Attendance & Fees' },
-              { label: 'Real-Time', desc: 'Progress Charts' },
-              { label: 'PDF & Excel', desc: 'Instant Reports' },
+              { label: '5 Sections', desc: 'Zero Clutter' },
+              { label: 'Saturday Tests', desc: 'Paper Photos' },
+              { label: 'PDF Reports', desc: 'Per Student' },
             ].map((item) => (
-              <div key={item.label} className="rounded-xl bg-white/10 backdrop-blur p-3 ring-1 ring-white/15">
+              <div key={item.label} className="rounded-2xl bg-white/15 backdrop-blur p-3.5 ring-1 ring-white/20">
                 <p className="text-sm font-bold">{item.label}</p>
-                <p className="text-[11px] text-indigo-200 mt-0.5">{item.desc}</p>
+                <p className="text-[11px] text-blue-100 mt-0.5">{item.desc}</p>
               </div>
             ))}
           </div>
         </div>
 
-        <p className="relative z-10 text-xs text-indigo-300">
+        <p className="relative z-10 text-xs text-blue-100/85">
           © {new Date().getFullYear()} Rishi Classes. Authorized access only.
         </p>
       </div>

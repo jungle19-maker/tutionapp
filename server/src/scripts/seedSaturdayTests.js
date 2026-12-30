@@ -2,7 +2,6 @@ import mongoose from 'mongoose';
 import { connectDB } from '../config/db.js';
 import Admin from '../models/Admin.js';
 import Student from '../models/Student.js';
-import SaturdayTestPaper from '../models/SaturdayTestPaper.js';
 import SaturdayTestMark from '../models/SaturdayTestMark.js';
 import { calculatePercentage } from '../utils/grades.js';
 
@@ -44,14 +43,7 @@ async function seed() {
 
   for (let si = 0; si < saturdays.length; si += 1) {
     const date = saturdays[si];
-    await SaturdayTestPaper.findOneAndUpdate(
-      { testDate: date },
-      { $setOnInsert: { defaultTotalMarks: 50, papers: [], updatedBy: admin._id } },
-      { upsert: true }
-    );
-
     for (let i = 0; i < students.length; i += 1) {
-      // Intentionally leave 2 students absent on 1 Saturday so missing ≠ zero is demonstrated clearly
       if (si === 1 && (i === 2 || i === 5)) continue;
       const s = students[i];
       const delta = (si - 1) * 2 + (i % 3 === 0 ? 1 : -1);
@@ -65,6 +57,7 @@ async function seed() {
             percentage: calculatePercentage(obtained, 50),
             updatedBy: admin._id,
           },
+          $setOnInsert: { papers: [] },
         },
         { upsert: true }
       );

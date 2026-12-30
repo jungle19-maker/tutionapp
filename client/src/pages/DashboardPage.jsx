@@ -93,7 +93,7 @@ export default function DashboardPage() {
   const quickActions = [
     { label: 'Add Student', icon: Plus, color: 'bg-blue-50 text-blue-700 border-blue-200 hover:bg-blue-100 dark:bg-blue-950/50 dark:text-blue-300 dark:border-blue-800', to: '/students?add=1' },
     { label: 'Mark Attendance', icon: CalendarCheck, color: 'bg-emerald-50 text-emerald-700 border-emerald-200 hover:bg-emerald-100 dark:bg-emerald-950/50 dark:text-emerald-300 dark:border-emerald-800', to: '/attendance' },
-    { label: 'Add Test Result', icon: Award, color: 'bg-orange-50 text-orange-700 border-orange-200 hover:bg-orange-100 dark:bg-orange-950/50 dark:text-orange-300 dark:border-orange-800', to: '/tests?new=1' },
+    { label: 'Weekly Tests', icon: Award, color: 'bg-orange-50 text-orange-700 border-orange-200 hover:bg-orange-100 dark:bg-orange-950/50 dark:text-orange-300 dark:border-orange-800', to: '/tests' },
     { label: 'Collect Fee', icon: IndianRupee, color: 'bg-violet-50 text-violet-700 border-violet-200 hover:bg-violet-100 dark:bg-violet-950/50 dark:text-violet-300 dark:border-violet-800', to: '/fees' },
   ];
 
